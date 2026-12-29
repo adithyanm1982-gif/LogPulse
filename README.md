@@ -190,17 +190,6 @@ Bloom filter memory:         179720 bytes
 Alerts dropped:              0
 ```
 
----
-
-## ⚠️ Known Limitations
-
-- **Learning / Small-Scale Scope:** Designed for learning, prototyping, and lightweight internal monitoring—it does not include authentication, TLS encryption, or persistent on-disk storage across restarts.
-- **Bucket Boundary Splits:** A sudden error burst split evenly across two consecutive time buckets may be missed or trigger two separate alerts.
-- **Clock Rollback & Warm-Up:** No spike alerts fire before a baseline window is established; significant backward jumps in the server clock can stall spike detection until time catches up.
-- **Java 21 Lock Pinning:** While `AsyncAlertSink` keeps I/O outside the lock, virtual threads contending on `synchronized` can still pin carrier threads on JDK 21.
-
----
-
 ## 👨‍💻 Developer
 
 **ADITHYA NM**  
